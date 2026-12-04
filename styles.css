@@ -56,7 +56,9 @@ article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr)
 .project-detail p { max-width: 60ch; color: var(--muted); margin: 0 0 .3rem; line-height: 1.58; }
 .project-detail a { display: inline-block; padding-block: .18rem; }
 .tech-badges { display: flex; flex-wrap: wrap; gap: .3rem; margin: .55rem 0 0; padding: 0; list-style: none; }
-.tech-badges li { padding: .12rem .44rem; border-radius: .3rem; background: var(--tint); color: var(--accent); font-size: .75rem; line-height: 1.5; }
+.tech-badges li { padding: .2rem .44rem; border-radius: .3rem; background: var(--tint); color: var(--accent); font-size: .75rem; line-height: 1.5; }
+.tech-badges li, .github-stats a { display: inline-flex; align-items: center; gap: .3rem; }
+.badge-icon { flex: none; width: 1rem; height: 1rem; }
 .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .8rem; margin-top: .45rem; }
 .github-stats { display: inline-flex; flex-wrap: wrap; gap: .25rem; }
 .github-stats a { min-height: 1.5rem; padding: .12rem .44rem; border: 1px solid var(--line); border-radius: .3rem; color: var(--muted); font-size: .75rem; font-weight: 550; line-height: 1.5; text-decoration: none; }
