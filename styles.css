@@ -55,6 +55,13 @@ main > section + section { border-top: 1px solid var(--line); padding-block: cla
 article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr); gap: .5rem clamp(1rem, 3vw, 2rem); align-items: start; padding: 1.1rem clamp(1rem, 2.5vw, 1.5rem); border-top: 1px solid var(--line); }
 .project-detail p { max-width: 60ch; color: var(--muted); margin: 0 0 .3rem; line-height: 1.58; }
 .project-detail a { display: inline-block; padding-block: .18rem; }
+.tech-badges { display: flex; flex-wrap: wrap; gap: .3rem; margin: .55rem 0 0; padding: 0; list-style: none; }
+.tech-badges li { padding: .12rem .44rem; border-radius: .3rem; background: var(--tint); color: var(--accent); font-size: .75rem; line-height: 1.5; }
+.project-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .8rem; margin-top: .45rem; }
+.github-stats { display: inline-flex; flex-wrap: wrap; gap: .25rem; }
+.github-stats a { min-height: 1.5rem; padding: .12rem .44rem; border: 1px solid var(--line); border-radius: .3rem; color: var(--muted); font-size: .75rem; font-weight: 550; line-height: 1.5; text-decoration: none; }
+.github-stats a:hover { background: var(--tint); color: var(--accent); text-decoration: underline; }
+.stats-date { margin: .7rem 0 0; color: var(--muted); font-size: .8rem; }
 .background-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1rem, 5vw, 4rem); margin-top: 1rem; }
 .background-grid p { max-width: 55ch; color: var(--muted); }
 dl { margin: 1rem 0 0; }
