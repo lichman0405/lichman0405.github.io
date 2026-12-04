@@ -28,10 +28,10 @@ nav a:hover { text-decoration: underline; }
 .identity { display: flex; align-items: center; gap: .9rem; }
 .identity .label { margin: .2rem 0 0; }
 .label { margin: 0 0 .6rem; font-size: .82rem; font-weight: 550; color: var(--muted); }
-h1, h2, h3 { margin: 0; font-weight: 550; line-height: 1.14; letter-spacing: -.028em; }
+h1, h2, h3, h4 { margin: 0; font-weight: 550; line-height: 1.14; letter-spacing: -.028em; }
 h1 { font-size: clamp(1.9rem, 4vw, 2.65rem); }
 h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
-h3 { font-size: 1.2rem; }
+h3, h4 { font-size: 1.2rem; }
 .tagline { margin: 1rem 0 0; font-size: clamp(1.1rem, 2.2vw, 1.35rem); line-height: 1.35; color: var(--accent); }
 .intro { max-width: 58ch; color: var(--muted); margin-block: .55rem 1rem; }
 .portrait { display: block; flex: none; width: 56px; height: 56px; object-fit: cover; object-position: center 38%; border-radius: 50%; border: 1px solid var(--line); }
@@ -42,9 +42,11 @@ h3 { font-size: 1.2rem; }
 
 main > section + section { border-top: 1px solid var(--line); padding-block: clamp(1.75rem, 4vw, 3rem); }
 .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.project-group { margin-top: 1.75rem; }
+.project-group > h3 { font-size: 1.4rem; }
 .projects { margin-top: .85rem; }
 article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 1.5rem; row-gap: .3rem; align-items: start; padding-block: 1rem; border-top: 1px solid var(--line); }
-article h3 { grid-column: 1; grid-row: 1; }
+article :is(h3, h4) { grid-column: 1; grid-row: 1; }
 article .label { grid-column: 1; grid-row: 2; margin: 0; }
 article p:not(.label) { grid-column: 2; grid-row: 1 / span 2; max-width: 58ch; color: var(--muted); margin: 0; }
 article a { grid-column: 2; justify-self: start; }

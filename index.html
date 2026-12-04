@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Shibo Li builds AI agents, scientific software, and computational materials workflows.">
+  <meta name="description" content="Shibo Li builds AI agents for scientific workflows and GPU software for materials research.">
   <meta name="theme-color" content="#faf9f7">
-  <title>Shibo Li | AI &amp; Scientific Software</title>
+  <title>Shibo Li | Scientific AI &amp; GPU Computing</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
 </head>
@@ -29,8 +29,8 @@
             <p class="label">Shanghai, China</p>
           </div>
         </div>
-        <p class="tagline">AI systems for scientific work</p>
-        <p class="intro">I build agent systems and scientific software that connect research questions to simulations, analysis, and evidence people can review.</p>
+        <p class="tagline">Scientific AI and GPU computing</p>
+        <p class="intro">I build AI agents for scientific workflows and GPU software for materials research. My work spans gas adsorption in porous materials, electronic structure, and machine-learned interatomic potentials.</p>
         <div class="actions">
           <a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
           <a class="plain-link" href="https://github.com/lichman0405">GitHub <span aria-hidden="true">↗</span></a>
@@ -61,25 +61,53 @@
           <p>A research runtime that turns a scientific question into a task graph and tracks the evidence for independent review. V0 uses live sources for research and simulated backends for compute and lab tasks.</p>
           <a href="https://github.com/lichman0405/ravel">RAVEL on GitHub <span aria-hidden="true">↗</span></a>
         </article>
-        <article>
-          <p class="label">Experimental data · Python</p>
-          <h3>Scientific Statistics Skill</h3>
-          <p>Helps agents identify experimental units and distinguish technical replicates from independent samples. A deterministic Python runtime performs the calculations and records exclusions for review.</p>
-          <a href="https://github.com/lichman0405/scientific-statistics-skill/releases">Releases on GitHub <span aria-hidden="true">↗</span></a>
-        </article>
-        <article>
-          <p class="label">Agent research · Python</p>
-          <h3>Dream-RSI Reproduction</h3>
-          <p>An independent implementation of the paper’s Section 3 on Windows with Pi. The public repo shows how candidate search policies are replayed against recorded results and includes a small knapsack demo.</p>
-          <a href="https://github.com/lichman0405/dream-rsi-windows-pi">Implementation on GitHub <span aria-hidden="true">↗</span></a>
-        </article>
-        <article>
-          <p class="label">Agent interfaces · React and TypeScript</p>
-          <h3>Intelligent UI Framework</h3>
-          <p>Renders streamed OpenUI responses as React components with recoverable JSON state and controlled access to host tools. The repository includes shared examples and developer guides in English and Chinese.</p>
-          <a href="https://github.com/lichman0405/intelligent-ui-framework">Framework on GitHub <span aria-hidden="true">↗</span></a>
-        </article>
       </div>
+      <section class="project-group" aria-labelledby="gpu-work-title">
+        <h3 id="gpu-work-title">GPU computing for materials</h3>
+        <div class="projects">
+          <article>
+            <p class="label">Adsorption simulation · CUDA, C++ and Python</p>
+            <h4>CUDA MOF GCMC</h4>
+            <p>A multi-GPU Monte Carlo engine for gas adsorption in metal-organic frameworks. The repository includes a classical solver comparison with RASPA3 and a matched-budget study of replica exchange for CO₂ adsorption in Mg-MOF-74.</p>
+            <a href="https://github.com/lichman0405/cuda-mof-gcmc">Code and validation on GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+          <article>
+            <p class="label">Electronic structure · CUDA and C++</p>
+            <h4>Real-Space DFT Kernel Lab</h4>
+            <p>Follows a real-space Hamiltonian from a CPU reference through four CUDA kernel designs, with bandwidth measurements on an RTX 5070. The final kernel runs ground-state and real-time DFT examples for molecular hydrogen.</p>
+            <a href="https://github.com/lichman0405/cuda-realspace-dft">Code and benchmarks on GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+          <article>
+            <p class="label">Interatomic potentials · MetaX MXMACA and C++</p>
+            <h4>MAMA-operator</h4>
+            <p>Fused GPU operators for MACE and e3nn on the MetaX C500. They support molecular dynamics and fine-tuning on energies, forces, and stress. The repo reports roughly 3.7× faster FP64 fine-tuning for its tested MACE model.</p>
+            <a href="https://github.com/lichman0405/MAMA-operator">Kernels and benchmarks on GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </section>
+      <section class="project-group" aria-labelledby="more-work-title">
+        <h3 id="more-work-title">More projects</h3>
+        <div class="projects">
+          <article>
+            <p class="label">Experimental data · Python</p>
+            <h4>Scientific Statistics Skill</h4>
+            <p>Helps agents identify experimental units and distinguish technical replicates from independent samples. A deterministic Python runtime performs the calculations and records exclusions for review.</p>
+            <a href="https://github.com/lichman0405/scientific-statistics-skill/releases">Releases on GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+          <article>
+            <p class="label">Agent research · Python</p>
+            <h4>Dream-RSI Reproduction</h4>
+            <p>An independent implementation of the paper’s Section 3 on Windows with Pi. The public repo shows how candidate search policies are replayed against recorded results and includes a small knapsack demo.</p>
+            <a href="https://github.com/lichman0405/dream-rsi-windows-pi">Implementation on GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+          <article>
+            <p class="label">Agent interfaces · React and TypeScript</p>
+            <h4>Intelligent UI Framework</h4>
+            <p>Renders streamed OpenUI responses as React components with recoverable JSON state and controlled access to host tools. The repository includes shared examples and developer guides in English and Chinese.</p>
+            <a href="https://github.com/lichman0405/intelligent-ui-framework">Framework on GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </section>
     </section>
     <section id="background" aria-labelledby="background-title">
       <h2 id="background-title">From chemistry to AI</h2>
