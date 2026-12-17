@@ -1,272 +1,858 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-dm-theme="green-goblin">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Shibo Li builds AI agents for scientific workflows and GPU software for materials research.">
-  <meta name="theme-color" content="#f7f6f3">
+  <meta name="theme-color" content="#07160e">
   <title>Shibo Li | Scientific AI &amp; GPU Computing</title>
-  <link rel="stylesheet" href="styles.css?v=ddbbeaaddefe">
-  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/dotmatrix-ui.min.css?v=1.0.0">
+  <link rel="stylesheet" href="styles.css?v=pixel-3">
+  <link rel="icon" href="mark.svg?v=pixel-3" type="image/svg+xml">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="brand" href="./"><img src="mark.svg" alt="" width="30" height="30"> Shibo Li</a>
-    <nav aria-label="Main navigation">
-      <a href="#work">Work</a>
-      <a href="#background">Background</a>
-      <a href="#contact">Contact</a>
-    </nav>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <!-- 16x16 Crisp Pixel-Art Goblin Emblem -->
+          <svg class="brand-mark-svg brand-mark-svg--goblin" viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#07160e"/>
+            <rect x="5" y="2" width="6" height="1" fill="#a855f7"/>
+            <rect x="4" y="3" width="8" height="1" fill="#9333ea"/>
+            <rect x="3" y="4" width="10" height="1" fill="#9333ea"/>
+            <rect x="12" y="3" width="2" height="2" fill="#c084fc"/>
+            <rect x="1" y="6" width="2" height="1" fill="#38f26a"/>
+            <rect x="2" y="7" width="1" height="1" fill="#16a34a"/>
+            <rect x="13" y="6" width="2" height="1" fill="#38f26a"/>
+            <rect x="13" y="7" width="1" height="1" fill="#16a34a"/>
+            <rect x="4" y="5" width="8" height="6" fill="#22c55e"/>
+            <rect x="5" y="11" width="6" height="1" fill="#16a34a"/>
+            <rect x="6" y="12" width="4" height="1" fill="#15803d"/>
+            <rect x="5" y="7" width="2" height="1" fill="#ffd000"/>
+            <rect x="9" y="7" width="2" height="1" fill="#ffd000"/>
+            <rect x="5" y="10" width="6" height="1" fill="#05130a"/>
+            <rect x="6" y="10" width="4" height="1" fill="#fff9c4"/>
+            <rect x="3" y="13" width="10" height="2" fill="#7c3aed"/>
+            <rect x="12" y="11" width="2" height="2" fill="#ff7a00"/>
+          </svg>
+          <!-- 16x16 Crisp Pixel-Art Harlequin Diamonds -->
+          <svg class="brand-mark-svg brand-mark-svg--harley" viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#110914"/>
+            <rect x="7" y="2" width="2" height="2" fill="#ff2457"/>
+            <rect x="6" y="4" width="4" height="2" fill="#ff2457"/>
+            <rect x="7" y="6" width="2" height="1" fill="#ff2457"/>
+            <rect x="7" y="9" width="2" height="1" fill="#00e5ff"/>
+            <rect x="6" y="10" width="4" height="2" fill="#00e5ff"/>
+            <rect x="7" y="12" width="2" height="2" fill="#00e5ff"/>
+            <rect x="3" y="6" width="2" height="4" fill="#00e5ff"/>
+            <rect x="2" y="7" width="1" height="2" fill="#00e5ff"/>
+            <rect x="5" y="7" width="1" height="2" fill="#00e5ff"/>
+            <rect x="11" y="6" width="2" height="4" fill="#ff2457"/>
+            <rect x="10" y="7" width="1" height="2" fill="#ff2457"/>
+            <rect x="13" y="7" width="1" height="2" fill="#ff2457"/>
+            <rect x="7" y="7" width="2" height="2" fill="#ffd166"/>
+          </svg>
+          <!-- 16x16 Crisp Pixel-Art Doc Ock Claws & Tritium Core -->
+          <svg class="brand-mark-svg brand-mark-svg--ock" viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+            <rect width="16" height="16" fill="#101517"/>
+            <rect x="2" y="2" width="2" height="2" fill="#ff2e2e"/>
+            <rect x="12" y="2" width="2" height="2" fill="#ff2e2e"/>
+            <rect x="2" y="12" width="2" height="2" fill="#ff2e2e"/>
+            <rect x="12" y="12" width="2" height="2" fill="#ff2e2e"/>
+            <rect x="4" y="4" width="2" height="2" fill="#94a3b8"/>
+            <rect x="10" y="4" width="2" height="2" fill="#94a3b8"/>
+            <rect x="4" y="10" width="2" height="2" fill="#94a3b8"/>
+            <rect x="10" y="10" width="2" height="2" fill="#94a3b8"/>
+            <rect x="5" y="5" width="6" height="6" fill="#0f765a"/>
+            <rect x="6" y="6" width="4" height="4" fill="#fbbf24"/>
+            <rect x="7" y="7" width="2" height="2" fill="#fef08a"/>
+          </svg>
+        </span>
+        <span>Shibo Li</span>
+        <dm-led status="live" grid="2x2"></dm-led>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <dm-segmented
+          id="theme-switch"
+          size="sm"
+          aria-label="Character color theme"
+          items="green-goblin:Goblin,harley-quinn:Harley,doc-ock:Doc Ock"
+          value="green-goblin"
+        ></dm-segmented>
+      </div>
+    </div>
   </header>
-  <main id="main" class="wrap">
-    <section class="hero" aria-labelledby="intro">
-      <div class="hero-copy">
-        <div class="identity">
-          <img class="portrait" src="portrait.jpg?v=ba0579884a4d" alt="Portrait of Shibo Li" width="1342" height="2000" fetchpriority="high">
-          <div>
-            <h1 id="intro">Shibo Li</h1>
-            <p class="label">Shanghai, China</p>
+
+  <main id="main">
+    <section class="hero-band" aria-labelledby="intro">
+      <dm-bg pattern="radial" gap="24" dot-size="1.25" radius="165" opacity="0.46"></dm-bg>
+      <div class="wrap hero-inner">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div class="hero-top-row dm-fade" style="--i: 0">
+              <div class="identity">
+                <div class="portrait-ring">
+                  <img class="portrait" src="portrait.jpg?v=ba0579884a4d" alt="Portrait of Shibo Li" width="1342" height="2000" fetchpriority="high">
+                </div>
+                <div class="identity-meta">
+                  <span class="identity-name">Shibo Li</span>
+                  <p class="identity-loc">Shanghai, China</p>
+                </div>
+              </div>
+
+              <div class="status-pill">
+                <dm-led status="warn" grid="2x2"></dm-led>
+                <span id="theme-pill-text">GOBLIN // OSCORP HUD</span>
+              </div>
+            </div>
+
+            <h1 id="intro" class="hero-title">
+              <dm-wordmark
+                id="hero-wordmark"
+                class="hero-wordmark"
+                text="SHIBO LI"
+                effect="repel"
+                reveal="diagonal"
+                align="left"
+                height="clamp(74px, 10.5vw, 118px)"
+              ></dm-wordmark>
+            </h1>
+
+            <div class="dm-fade" style="--i: 1">
+              <p class="tagline">Scientific AI and GPU computing</p>
+              <p class="intro">I build agents for scientific workflows and GPU software for gas adsorption, electronic structure, and atomistic modelling.</p>
+              <div class="actions">
+                <dm-button variant="primary" size="lg" led="live" arrow="down" href="#work">Explore my work</dm-button>
+                <dm-button size="lg" arrow="up-right" href="https://github.com/lichman0405" target="_blank">GitHub</dm-button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 64x64 RGB LED Pixel-Matrix Character Display -->
+          <dm-frame
+            id="crest-card"
+            class="crest-frame dm-fade"
+            style="--i: 1"
+            interactive
+            always-chase
+            label="OSCORP // 64x64 LED"
+            status="GOBLIN"
+            led="warn"
+            title="Hover to ripple · Click for dot-matrix burst"
+          >
+            <div class="crest-body">
+              <div class="crest-stage">
+                <canvas
+                  id="character-matrix"
+                  class="pixel-matrix-canvas"
+                  aria-label="Interactive 64 by 64 RGB LED pixel portrait for the active character theme"
+                ></canvas>
+              </div>
+
+              <div class="crest-swatches">
+                <span id="crest-palette-label">EMERALD · PURPLE · PUMPKIN</span>
+                <span class="swatch-dots" aria-hidden="true">
+                  <i class="sw-1"></i>
+                  <i class="sw-2"></i>
+                  <i class="sw-3"></i>
+                </span>
+              </div>
+            </div>
+          </dm-frame>
+        </div>
+
+        <div class="kpi-grid dm-fade" style="--i: 2">
+          <dm-frame class="kpi-frame" interactive label="REPOS // FEATURED" status="OPEN" led="live">
+            <div class="kpi-body">
+              <dm-display value="09" animate="count" color="accent" height="36" ruler subtitle="Selected open-source projects"></dm-display>
+            </div>
+          </dm-frame>
+          <dm-frame class="kpi-frame" interactive label="MAMA // FP64" status="METAX C500" led="warn">
+            <div class="kpi-body">
+              <dm-display value="3.7X" animate="scramble" color="accent" height="36" ruler subtitle="Faster MACE FP64 fine-tuning"></dm-display>
+            </div>
+          </dm-frame>
+          <dm-frame class="kpi-frame" interactive label="STARS // GITHUB" status="DEC 2026" led="live">
+            <div class="kpi-body">
+              <dm-display value="11" animate="count" color="accent" height="36" ruler subtitle="Total stars across featured repos"></dm-display>
+            </div>
+          </dm-frame>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section-band" aria-labelledby="work-title">
+      <div class="wrap">
+        <dm-divider variant="ruler" label="01 // SELECTED WORK" right-label="OPEN-SOURCE PORTFOLIO"></dm-divider>
+        <div class="section-heading">
+          <h2 id="work-title">Selected work</h2>
+          <div class="section-controls">
+            <dm-segmented
+              id="work-filter"
+              size="sm"
+              aria-label="Filter projects by category"
+              items="all:All (9),research:Research (3),gpu:GPU (3),more:More (3)"
+              value="all"
+            ></dm-segmented>
+            <dm-button variant="ghost" size="sm" arrow="up-right" href="https://github.com/lichman0405?tab=repositories" target="_blank">All repositories</dm-button>
           </div>
         </div>
-        <p class="tagline">Scientific AI and GPU computing</p>
-        <p class="intro">I build agents for scientific workflows and GPU software for gas adsorption, electronic structure, and atomistic modelling.</p>
-        <div class="actions">
-          <a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
-          <a class="plain-link" href="https://github.com/lichman0405">GitHub <span aria-hidden="true">↗</span></a>
+
+        <section class="project-group" data-category="research" aria-labelledby="research-work-title">
+          <div class="group-header">
+            <h3 id="research-work-title" class="group-title">
+              <dm-led status="live" grid="2x2"></dm-led>
+              <span>Research software</span>
+            </h3>
+            <span class="group-tag">01.A // AGENTS &amp; VERIFICATION</span>
+          </div>
+
+          <div class="projects-grid">
+            <dm-frame class="project-card" interactive label="01.1 // INFRA" status="OPEN R&amp;D" led="live">
+              <article class="project-card-body">
+                <header>
+                  <h4>POST</h4>
+                  <p class="label">Open research infrastructure</p>
+                  <ul class="tech-badges" aria-label="Technologies">
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#go"/></svg> Go</li>
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#nextjs"/></svg> Next.js</li>
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#postgresql"/></svg> PostgreSQL</li>
+                  </ul>
+                </header>
+                <p class="project-desc">Platform for Open Science &amp; Technology is an open R&amp;D network built around versioned research state, reusable research assets, and verifiable contributions. The repository documents the platform and the V2 team trial in development.</p>
+                <div class="project-spacer"></div>
+                <div class="project-links">
+                  <a class="repo-link" href="https://github.com/lichman0405/post" target="_blank" rel="noopener noreferrer">POST on GitHub <dm-icon name="arrow-up-right" size="13"></dm-icon></a>
+                  <div class="github-stats">
+                    <a href="https://github.com/lichman0405/post/stargazers" target="_blank" rel="noopener noreferrer" aria-label="1 star on POST"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 1 star</a>
+                    <a href="https://github.com/lichman0405/post/forks" target="_blank" rel="noopener noreferrer" aria-label="0 forks on POST"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 0 forks</a>
+                  </div>
+                </div>
+              </article>
+            </dm-frame>
+
+            <dm-frame class="project-card" interactive label="01.2 // VERIFY" status="RUST" led="live">
+              <article class="project-card-body">
+                <header>
+                  <h4>SURE</h4>
+                  <p class="label">Software verification</p>
+                  <ul class="tech-badges" aria-label="Technologies">
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#rust"/></svg> Rust</li>
+                  </ul>
+                </header>
+                <p class="project-desc">Checks coding agents’ completion claims against evidence from the software. When it finds an issue, it describes the impact, defines the scope of the repair, and checks the result after the fix.</p>
+                <div class="project-spacer"></div>
+                <div class="project-links">
+                  <a class="repo-link" href="https://github.com/lichman0405/SURE" target="_blank" rel="noopener noreferrer">SURE on GitHub <dm-icon name="arrow-up-right" size="13"></dm-icon></a>
+                  <div class="github-stats">
+                    <a href="https://github.com/lichman0405/SURE/stargazers" target="_blank" rel="noopener noreferrer" aria-label="2 stars on SURE"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 2 stars</a>
+                    <a href="https://github.com/lichman0405/SURE/forks" target="_blank" rel="noopener noreferrer" aria-label="0 forks on SURE"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 0 forks</a>
+                  </div>
+                </div>
+              </article>
+            </dm-frame>
+
+            <dm-frame class="project-card" interactive label="01.3 // AGENTS" status="RUNTIME" led="warn">
+              <article class="project-card-body">
+                <header>
+                  <h4>RAVEL</h4>
+                  <p class="label">Scientific research agents</p>
+                  <ul class="tech-badges" aria-label="Technologies">
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#python"/></svg> Python</li>
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#temporal"/></svg> Temporal</li>
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#deepseek"/></svg> DeepSeek Harness</li>
+                  </ul>
+                </header>
+                <p class="project-desc">A research runtime that turns a scientific question into a task graph and tracks the evidence for independent review. V0 uses live sources for research and simulated backends for compute and lab tasks.</p>
+                <div class="project-spacer"></div>
+                <div class="project-links">
+                  <a class="repo-link" href="https://github.com/lichman0405/ravel" target="_blank" rel="noopener noreferrer">RAVEL on GitHub <dm-icon name="arrow-up-right" size="13"></dm-icon></a>
+                  <div class="github-stats">
+                    <a href="https://github.com/lichman0405/ravel/stargazers" target="_blank" rel="noopener noreferrer" aria-label="0 stars on RAVEL"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 0 stars</a>
+                    <a href="https://github.com/lichman0405/ravel/forks" target="_blank" rel="noopener noreferrer" aria-label="0 forks on RAVEL"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 0 forks</a>
+                  </div>
+                </div>
+              </article>
+            </dm-frame>
+          </div>
+        </section>
+      </div>
+
+      <!-- Scoped Character Counter-Theme GPU Band -->
+      <section id="gpu-band" class="gpu-band" data-category="gpu" data-dm-theme="goblin-purple" aria-labelledby="gpu-work-title">
+        <dm-bg pattern="radial" gap="26" dot-size="1.2" opacity="0.4"></dm-bg>
+        <div class="wrap gpu-band-inner">
+          <div class="group-header">
+            <h3 id="gpu-work-title" class="group-title">
+              <dm-led status="live" grid="2x2"></dm-led>
+              <span>GPU computing for materials</span>
+            </h3>
+            <span class="group-tag" id="gpu-band-tag">01.B // GOBLIN PURPLE BAY · CUDA · MXMACA</span>
+          </div>
+
+          <div class="projects-grid">
+            <dm-frame class="project-card" interactive always-chase label="02.1 // GCMC" status="MULTI-GPU" led="live">
+              <article class="project-card-body">
+                <div class="gpu-scope" aria-hidden="true">
+                  <dm-display mode="wave" height="44" pitch="6" speed="1.05"></dm-display>
+                </div>
+                <header>
+                  <h4>CUDA MOF GCMC</h4>
+                  <p class="label">Adsorption simulation</p>
+                  <ul class="tech-badges" aria-label="Technologies">
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#cuda"/></svg> CUDA</li>
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#cpp"/></svg> C++</li>
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#python"/></svg> Python</li>
+                  </ul>
+                </header>
+                <p class="project-desc">A multi-GPU Monte Carlo engine for gas adsorption in metal-organic frameworks. The repository includes a classical solver comparison with RASPA3 and a matched-budget study of replica exchange for CO₂ adsorption in Mg-MOF-74.</p>
+                <div class="project-spacer"></div>
+                <div class="project-links">
+                  <a class="repo-link" href="https://github.com/lichman0405/cuda-mof-gcmc" target="_blank" rel="noopener noreferrer">Code and validation on GitHub <dm-icon name="arrow-up-right" size="13"></dm-icon></a>
+                  <div class="github-stats">
+                    <a href="https://github.com/lichman0405/cuda-mof-gcmc/stargazers" target="_blank" rel="noopener noreferrer" aria-label="2 stars on CUDA MOF GCMC"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 2 stars</a>
+                    <a href="https://github.com/lichman0405/cuda-mof-gcmc/forks" target="_blank" rel="noopener noreferrer" aria-label="0 forks on CUDA MOF GCMC"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 0 forks</a>
+                  </div>
+                </div>
+              </article>
+            </dm-frame>
+
+            <dm-frame class="project-card" interactive label="02.2 // DFT" status="RTX 5070" led="live">
+              <article class="project-card-body">
+                <div class="gpu-scope" aria-hidden="true">
+                  <dm-display mode="bars" height="44" pitch="6" speed="0.95"></dm-display>
+                </div>
+                <header>
+                  <h4>Real-Space DFT Kernel Lab</h4>
+                  <p class="label">Electronic structure</p>
+                  <ul class="tech-badges" aria-label="Technologies">
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#cuda"/></svg> CUDA</li>
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#cpp"/></svg> C++</li>
+                  </ul>
+                </header>
+                <p class="project-desc">Follows a real-space Hamiltonian from a CPU reference through four CUDA kernel designs, with bandwidth measurements on an RTX 5070. The final kernel runs ground-state and real-time DFT examples for molecular hydrogen.</p>
+                <div class="project-spacer"></div>
+                <div class="project-links">
+                  <a class="repo-link" href="https://github.com/lichman0405/cuda-realspace-dft" target="_blank" rel="noopener noreferrer">Code and benchmarks on GitHub <dm-icon name="arrow-up-right" size="13"></dm-icon></a>
+                  <div class="github-stats">
+                    <a href="https://github.com/lichman0405/cuda-realspace-dft/stargazers" target="_blank" rel="noopener noreferrer" aria-label="0 stars on Real-Space DFT Kernel Lab"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 0 stars</a>
+                    <a href="https://github.com/lichman0405/cuda-realspace-dft/forks" target="_blank" rel="noopener noreferrer" aria-label="0 forks on Real-Space DFT Kernel Lab"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 0 forks</a>
+                  </div>
+                </div>
+              </article>
+            </dm-frame>
+
+            <dm-frame class="project-card" interactive label="02.3 // MACE" status="3.7X FP64" led="warn">
+              <article class="project-card-body">
+                <div class="gpu-scope" aria-hidden="true">
+                  <dm-display mode="matrix" height="44" pitch="6" speed="1.1"></dm-display>
+                </div>
+                <header>
+                  <h4>MAMA-operator</h4>
+                  <p class="label">Interatomic potentials</p>
+                  <ul class="tech-badges" aria-label="Technologies">
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#mxmaca"/></svg> MXMACA</li>
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#cpp"/></svg> C++</li>
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#pytorch"/></svg> PyTorch</li>
+                  </ul>
+                </header>
+                <p class="project-desc">Fused GPU operators for MACE and e3nn on the MetaX C500. They support molecular dynamics and fine-tuning on energies, forces, and stress. The repo reports roughly 3.7× faster FP64 fine-tuning for its tested MACE model.</p>
+                <div class="project-spacer"></div>
+                <div class="project-links">
+                  <a class="repo-link" href="https://github.com/lichman0405/MAMA-operator" target="_blank" rel="noopener noreferrer">Kernels and benchmarks on GitHub <dm-icon name="arrow-up-right" size="13"></dm-icon></a>
+                  <div class="github-stats">
+                    <a href="https://github.com/lichman0405/MAMA-operator/stargazers" target="_blank" rel="noopener noreferrer" aria-label="1 star on MAMA-operator"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 1 star</a>
+                    <a href="https://github.com/lichman0405/MAMA-operator/forks" target="_blank" rel="noopener noreferrer" aria-label="0 forks on MAMA-operator"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 0 forks</a>
+                  </div>
+                </div>
+              </article>
+            </dm-frame>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <section class="project-group" data-category="more" aria-labelledby="more-work-title">
+          <div class="group-header">
+            <h3 id="more-work-title" class="group-title">
+              <dm-led status="warn" grid="2x2"></dm-led>
+              <span>More projects</span>
+            </h3>
+            <span class="group-tag">01.C // STATS · RESEARCH · UI</span>
+          </div>
+
+          <div class="projects-grid">
+            <dm-frame class="project-card" interactive variant="corners" label="03.1 // STATS" status="RELEASES" led="live">
+              <article class="project-card-body">
+                <header>
+                  <h4>Scientific Statistics Skill</h4>
+                  <p class="label">Experimental data</p>
+                  <ul class="tech-badges" aria-label="Technologies">
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#python"/></svg> Python</li>
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#scipy"/></svg> SciPy</li>
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#statsmodels"/></svg> statsmodels</li>
+                  </ul>
+                </header>
+                <p class="project-desc">Helps agents identify experimental units and distinguish technical replicates from independent samples. A deterministic Python runtime performs the calculations and records exclusions for review.</p>
+                <div class="project-spacer"></div>
+                <div class="project-links">
+                  <a class="repo-link" href="https://github.com/lichman0405/scientific-statistics-skill/releases" target="_blank" rel="noopener noreferrer">Releases on GitHub <dm-icon name="arrow-up-right" size="13"></dm-icon></a>
+                  <div class="github-stats">
+                    <a href="https://github.com/lichman0405/scientific-statistics-skill/stargazers" target="_blank" rel="noopener noreferrer" aria-label="2 stars on Scientific Statistics Skill"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 2 stars</a>
+                    <a href="https://github.com/lichman0405/scientific-statistics-skill/forks" target="_blank" rel="noopener noreferrer" aria-label="1 fork on Scientific Statistics Skill"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 1 fork</a>
+                  </div>
+                </div>
+              </article>
+            </dm-frame>
+
+            <dm-frame class="project-card" interactive variant="corners" label="03.2 // PAPER" status="PI + WIN" led="live">
+              <article class="project-card-body">
+                <header>
+                  <h4>Dream-RSI Reproduction</h4>
+                  <p class="label">Agent research</p>
+                  <ul class="tech-badges" aria-label="Technologies">
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#python"/></svg> Python</li>
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#pi"/></svg> Pi</li>
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#windows"/></svg> Windows</li>
+                  </ul>
+                </header>
+                <p class="project-desc">An independent implementation of the paper’s Section 3 on Windows with Pi. The public repo shows how candidate search policies are replayed against recorded results and includes a small knapsack demo.</p>
+                <div class="project-spacer"></div>
+                <div class="project-links">
+                  <a class="repo-link" href="https://github.com/lichman0405/dream-rsi-windows-pi" target="_blank" rel="noopener noreferrer">Implementation on GitHub <dm-icon name="arrow-up-right" size="13"></dm-icon></a>
+                  <div class="github-stats">
+                    <a href="https://github.com/lichman0405/dream-rsi-windows-pi/stargazers" target="_blank" rel="noopener noreferrer" aria-label="3 stars on Dream-RSI Reproduction"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 3 stars</a>
+                    <a href="https://github.com/lichman0405/dream-rsi-windows-pi/forks" target="_blank" rel="noopener noreferrer" aria-label="0 forks on Dream-RSI Reproduction"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 0 forks</a>
+                  </div>
+                </div>
+              </article>
+            </dm-frame>
+
+            <dm-frame class="project-card" interactive variant="corners" label="03.3 // UI" status="OPENUI" led="warn">
+              <article class="project-card-body">
+                <header>
+                  <h4>Intelligent UI Framework</h4>
+                  <p class="label">Agent interfaces</p>
+                  <ul class="tech-badges" aria-label="Technologies">
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#react"/></svg> React</li>
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#typescript"/></svg> TypeScript</li>
+                    <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#openui"/></svg> OpenUI Lang</li>
+                  </ul>
+                </header>
+                <p class="project-desc">Renders streamed OpenUI responses as React components with recoverable JSON state and controlled access to host tools. The repository includes shared examples and developer guides in English and Chinese.</p>
+                <div class="project-spacer"></div>
+                <div class="project-links">
+                  <a class="repo-link" href="https://github.com/lichman0405/intelligent-ui-framework" target="_blank" rel="noopener noreferrer">Framework on GitHub <dm-icon name="arrow-up-right" size="13"></dm-icon></a>
+                  <div class="github-stats">
+                    <a href="https://github.com/lichman0405/intelligent-ui-framework/stargazers" target="_blank" rel="noopener noreferrer" aria-label="0 stars on Intelligent UI Framework"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 0 stars</a>
+                    <a href="https://github.com/lichman0405/intelligent-ui-framework/forks" target="_blank" rel="noopener noreferrer" aria-label="0 forks on Intelligent UI Framework"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 0 forks</a>
+                  </div>
+                </div>
+              </article>
+            </dm-frame>
+          </div>
+        </section>
+
+        <p class="stats-date-wrap">
+          <dm-led status="muted" grid="1x1"></dm-led>
+          <span>GitHub counts checked <time datetime="2026-12-17">17 Dec 2026</time>.</span>
+        </p>
+      </div>
+    </section>
+
+    <section id="background" class="section-band" aria-labelledby="background-title">
+      <div class="wrap">
+        <dm-divider variant="ruler" label="02 // BACKGROUND" right-label="CHEMISTRY TO AI"></dm-divider>
+        <div class="section-heading">
+          <h2 id="background-title">From chemistry to AI</h2>
+        </div>
+
+        <div class="background-grid">
+          <dm-frame interactive variant="corners" label="BIO // PROFILE" status="SHANGHAI" led="live">
+            <div class="bio-card-body">
+              <p>I lead AI and materials research at MiQroEra in Shanghai. My work spans agent architecture, FastAPI and MCP integrations, and computational screening of metal-organic frameworks for CO₂ capture and water harvesting.</p>
+              <p>I helped set up a MOF lab and built tools for batch analysis of characterisation data. Earlier, I worked independently on recommendation systems, predictive analytics, and data pipelines.</p>
+            </div>
+          </dm-frame>
+
+          <dm-frame interactive label="CHRONOLOGY // 2009–PRESENT" status="ACTIVE" led="warn">
+            <dl class="timeline-list">
+              <div class="timeline-item">
+                <dt>2021–present</dt>
+                <dd>Head of AI and Materials, MiQroEra</dd>
+              </div>
+              <div class="timeline-item">
+                <dt>2018–2020</dt>
+                <dd>Master of Data Science, Monash University</dd>
+              </div>
+              <div class="timeline-item">
+                <dt>2009–2012</dt>
+                <dd>BSc in Chemistry, Northern Arizona University</dd>
+              </div>
+            </dl>
+          </dm-frame>
         </div>
       </div>
     </section>
-    <section id="work" aria-labelledby="work-title">
-      <div class="section-heading">
-        <h2 id="work-title">Selected work</h2>
-        <a class="plain-link" href="https://github.com/lichman0405?tab=repositories">All repositories <span aria-hidden="true">↗</span></a>
-      </div>
-      <section class="project-group" aria-labelledby="research-work-title">
-        <h3 id="research-work-title">Research software</h3>
-        <div class="projects">
-          <article>
-            <header>
-              <h4>POST</h4>
-              <p class="label">Open research infrastructure</p>
-              <ul class="tech-badges" aria-label="Technologies">
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#go"/></svg> Go</li>
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#nextjs"/></svg> Next.js</li>
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#postgresql"/></svg> PostgreSQL</li>
-              </ul>
-            </header>
-            <div class="project-detail">
-              <p>Platform for Open Science &amp; Technology is an open R&amp;D network built around versioned research state, reusable research assets, and verifiable contributions. The repository documents the platform and the V2 team trial in development.</p>
-              <div class="project-links">
-                <a href="https://github.com/lichman0405/post">POST on GitHub <span aria-hidden="true">↗</span></a>
-                <div class="github-stats">
-                  <a href="https://github.com/lichman0405/post/stargazers" aria-label="1 star on POST"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 1 star</a>
-                  <a href="https://github.com/lichman0405/post/forks" aria-label="0 forks on POST"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 0 forks</a>
-                </div>
-              </div>
+
+    <section id="contact" class="section-band" aria-labelledby="contact-title">
+      <div class="wrap">
+        <dm-divider variant="ruler" label="03 // GET IN TOUCH" right-label="DIRECT CHANNELS"></dm-divider>
+
+        <dm-frame class="contact-frame" interactive always-chase radius="16" label="COMMS // LINK" status="ONLINE" led="live">
+          <div class="contact-body">
+            <div class="contact-copy">
+              <h2 id="contact-title">Get in touch</h2>
+              <p>Scientific AI workflows, materials informatics, and GPU computing collaborations.</p>
             </div>
-          </article>
-          <article>
-            <header>
-              <h4>SURE</h4>
-              <p class="label">Software verification</p>
-              <ul class="tech-badges" aria-label="Technologies">
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#rust"/></svg> Rust</li>
-              </ul>
-            </header>
-            <div class="project-detail">
-              <p>Checks coding agents’ completion claims against evidence from the software. When it finds an issue, it describes the impact, defines the scope of the repair, and checks the result after the fix.</p>
-              <div class="project-links">
-                <a href="https://github.com/lichman0405/SURE">SURE on GitHub <span aria-hidden="true">↗</span></a>
-                <div class="github-stats">
-                  <a href="https://github.com/lichman0405/SURE/stargazers" aria-label="2 stars on SURE"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 2 stars</a>
-                  <a href="https://github.com/lichman0405/SURE/forks" aria-label="0 forks on SURE"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 0 forks</a>
-                </div>
-              </div>
+            <div class="actions">
+              <dm-button variant="primary" size="lg" led="live" arrow="up-right" href="https://www.linkedin.com/in/shibo-li-2295431a7/" target="_blank">LinkedIn</dm-button>
+              <dm-button size="lg" arrow="up-right" href="https://github.com/lichman0405" target="_blank">GitHub</dm-button>
             </div>
-          </article>
-          <article>
-            <header>
-              <h4>RAVEL</h4>
-              <p class="label">Scientific research agents</p>
-              <ul class="tech-badges" aria-label="Technologies">
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#python"/></svg> Python</li>
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#temporal"/></svg> Temporal</li>
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#deepseek"/></svg> DeepSeek Harness</li>
-              </ul>
-            </header>
-            <div class="project-detail">
-              <p>A research runtime that turns a scientific question into a task graph and tracks the evidence for independent review. V0 uses live sources for research and simulated backends for compute and lab tasks.</p>
-              <div class="project-links">
-                <a href="https://github.com/lichman0405/ravel">RAVEL on GitHub <span aria-hidden="true">↗</span></a>
-                <div class="github-stats">
-                  <a href="https://github.com/lichman0405/ravel/stargazers" aria-label="0 stars on RAVEL"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 0 stars</a>
-                  <a href="https://github.com/lichman0405/ravel/forks" aria-label="0 forks on RAVEL"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 0 forks</a>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-      <section class="project-group gpu-projects" aria-labelledby="gpu-work-title">
-        <h3 id="gpu-work-title">GPU computing for materials</h3>
-        <div class="projects">
-          <article>
-            <header>
-              <h4>CUDA MOF GCMC</h4>
-              <p class="label">Adsorption simulation</p>
-              <ul class="tech-badges" aria-label="Technologies">
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#cuda"/></svg> CUDA</li>
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#cpp"/></svg> C++</li>
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#python"/></svg> Python</li>
-              </ul>
-            </header>
-            <div class="project-detail">
-              <p>A multi-GPU Monte Carlo engine for gas adsorption in metal-organic frameworks. The repository includes a classical solver comparison with RASPA3 and a matched-budget study of replica exchange for CO₂ adsorption in Mg-MOF-74.</p>
-              <div class="project-links">
-                <a href="https://github.com/lichman0405/cuda-mof-gcmc">Code and validation on GitHub <span aria-hidden="true">↗</span></a>
-                <div class="github-stats">
-                  <a href="https://github.com/lichman0405/cuda-mof-gcmc/stargazers" aria-label="1 star on CUDA MOF GCMC"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 1 star</a>
-                  <a href="https://github.com/lichman0405/cuda-mof-gcmc/forks" aria-label="0 forks on CUDA MOF GCMC"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 0 forks</a>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article>
-            <header>
-              <h4>Real-Space DFT Kernel Lab</h4>
-              <p class="label">Electronic structure</p>
-              <ul class="tech-badges" aria-label="Technologies">
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#cuda"/></svg> CUDA</li>
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#cpp"/></svg> C++</li>
-              </ul>
-            </header>
-            <div class="project-detail">
-              <p>Follows a real-space Hamiltonian from a CPU reference through four CUDA kernel designs, with bandwidth measurements on an RTX 5070. The final kernel runs ground-state and real-time DFT examples for molecular hydrogen.</p>
-              <div class="project-links">
-                <a href="https://github.com/lichman0405/cuda-realspace-dft">Code and benchmarks on GitHub <span aria-hidden="true">↗</span></a>
-                <div class="github-stats">
-                  <a href="https://github.com/lichman0405/cuda-realspace-dft/stargazers" aria-label="0 stars on Real-Space DFT Kernel Lab"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 0 stars</a>
-                  <a href="https://github.com/lichman0405/cuda-realspace-dft/forks" aria-label="0 forks on Real-Space DFT Kernel Lab"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 0 forks</a>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article>
-            <header>
-              <h4>MAMA-operator</h4>
-              <p class="label">Interatomic potentials</p>
-              <ul class="tech-badges" aria-label="Technologies">
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#mxmaca"/></svg> MXMACA</li>
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#cpp"/></svg> C++</li>
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#pytorch"/></svg> PyTorch</li>
-              </ul>
-            </header>
-            <div class="project-detail">
-              <p>Fused GPU operators for MACE and e3nn on the MetaX C500. They support molecular dynamics and fine-tuning on energies, forces, and stress. The repo reports roughly 3.7× faster FP64 fine-tuning for its tested MACE model.</p>
-              <div class="project-links">
-                <a href="https://github.com/lichman0405/MAMA-operator">Kernels and benchmarks on GitHub <span aria-hidden="true">↗</span></a>
-                <div class="github-stats">
-                  <a href="https://github.com/lichman0405/MAMA-operator/stargazers" aria-label="1 star on MAMA-operator"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 1 star</a>
-                  <a href="https://github.com/lichman0405/MAMA-operator/forks" aria-label="0 forks on MAMA-operator"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 0 forks</a>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-      <section class="project-group" aria-labelledby="more-work-title">
-        <h3 id="more-work-title">More projects</h3>
-        <div class="projects">
-          <article>
-            <header>
-              <h4>Scientific Statistics Skill</h4>
-              <p class="label">Experimental data</p>
-              <ul class="tech-badges" aria-label="Technologies">
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#python"/></svg> Python</li>
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#scipy"/></svg> SciPy</li>
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#statsmodels"/></svg> statsmodels</li>
-              </ul>
-            </header>
-            <div class="project-detail">
-              <p>Helps agents identify experimental units and distinguish technical replicates from independent samples. A deterministic Python runtime performs the calculations and records exclusions for review.</p>
-              <div class="project-links">
-                <a href="https://github.com/lichman0405/scientific-statistics-skill/releases">Releases on GitHub <span aria-hidden="true">↗</span></a>
-                <div class="github-stats">
-                  <a href="https://github.com/lichman0405/scientific-statistics-skill/stargazers" aria-label="2 stars on Scientific Statistics Skill"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 2 stars</a>
-                  <a href="https://github.com/lichman0405/scientific-statistics-skill/forks" aria-label="1 fork on Scientific Statistics Skill"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 1 fork</a>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article>
-            <header>
-              <h4>Dream-RSI Reproduction</h4>
-              <p class="label">Agent research</p>
-              <ul class="tech-badges" aria-label="Technologies">
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#python"/></svg> Python</li>
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#pi"/></svg> Pi</li>
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#windows"/></svg> Windows</li>
-              </ul>
-            </header>
-            <div class="project-detail">
-              <p>An independent implementation of the paper’s Section 3 on Windows with Pi. The public repo shows how candidate search policies are replayed against recorded results and includes a small knapsack demo.</p>
-              <div class="project-links">
-                <a href="https://github.com/lichman0405/dream-rsi-windows-pi">Implementation on GitHub <span aria-hidden="true">↗</span></a>
-                <div class="github-stats">
-                  <a href="https://github.com/lichman0405/dream-rsi-windows-pi/stargazers" aria-label="3 stars on Dream-RSI Reproduction"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 3 stars</a>
-                  <a href="https://github.com/lichman0405/dream-rsi-windows-pi/forks" aria-label="0 forks on Dream-RSI Reproduction"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 0 forks</a>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article>
-            <header>
-              <h4>Intelligent UI Framework</h4>
-              <p class="label">Agent interfaces</p>
-              <ul class="tech-badges" aria-label="Technologies">
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#react"/></svg> React</li>
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#typescript"/></svg> TypeScript</li>
-                <li><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#openui"/></svg> OpenUI Lang</li>
-              </ul>
-            </header>
-            <div class="project-detail">
-              <p>Renders streamed OpenUI responses as React components with recoverable JSON state and controlled access to host tools. The repository includes shared examples and developer guides in English and Chinese.</p>
-              <div class="project-links">
-                <a href="https://github.com/lichman0405/intelligent-ui-framework">Framework on GitHub <span aria-hidden="true">↗</span></a>
-                <div class="github-stats">
-                  <a href="https://github.com/lichman0405/intelligent-ui-framework/stargazers" aria-label="0 stars on Intelligent UI Framework"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#star"/></svg> 0 stars</a>
-                  <a href="https://github.com/lichman0405/intelligent-ui-framework/forks" aria-label="0 forks on Intelligent UI Framework"><svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="badge-icons.svg#fork"/></svg> 0 forks</a>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-      <p class="stats-date">GitHub counts checked <time datetime="2026-12-04">4 Dec 2026</time>.</p>
-    </section>
-    <section id="background" aria-labelledby="background-title">
-      <h2 id="background-title">From chemistry to AI</h2>
-      <div class="background-grid">
-        <div>
-          <p>I lead AI and materials research at MiQroEra in Shanghai. My work spans agent architecture, FastAPI and MCP integrations, and computational screening of metal-organic frameworks for CO₂ capture and water harvesting.</p>
-          <p>I helped set up a MOF lab and built tools for batch analysis of characterisation data. Earlier, I worked independently on recommendation systems, predictive analytics, and data pipelines.</p>
-        </div>
-        <dl>
-          <div><dt>2021–present</dt><dd>Head of AI and Materials, MiQroEra</dd></div>
-          <div><dt>2018–2020</dt><dd>Master of Data Science, Monash University</dd></div>
-          <div><dt>2009–2012</dt><dd>BSc in Chemistry, Northern Arizona University</dd></div>
-        </dl>
-      </div>
-    </section>
-    <section id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Get in touch</h2>
-      <div class="actions">
-        <a class="button" href="https://www.linkedin.com/in/shibo-li-2295431a7/">LinkedIn <span aria-hidden="true">↗</span></a>
-        <a class="plain-link" href="https://github.com/lichman0405">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </dm-frame>
       </div>
     </section>
   </main>
-  <footer class="wrap site-footer"><span>Shibo Li</span><a href="#main">Back to top ↑</a></footer>
+
+  <footer class="wrap site-footer">
+    <dm-divider variant="dots"></dm-divider>
+    <div class="footer-bar">
+      <div class="footer-meta">
+        <span>Shibo Li</span>
+        <span class="footer-sep" aria-hidden="true">//</span>
+        <span>Built with <a href="https://github.com/lichman0405/dotmatrix-ui" target="_blank" rel="noopener noreferrer">DotMatrix UI</a></span>
+      </div>
+      <dm-button href="#main" variant="ghost" size="sm" arrow="up">Back to top</dm-button>
+    </div>
+  </footer>
+
+  <script src="vendor/dotmatrix-ui.iife.js?v=1.0.0"></script>
+  <script>
+    (() => {
+      const dm = window.DotMatrix;
+      if (!dm) return;
+
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      const gpuBand = document.getElementById('gpu-band');
+      const gpuBandTag = document.getElementById('gpu-band-tag');
+      const themePillText = document.getElementById('theme-pill-text');
+      const crestCard = document.getElementById('crest-card');
+      const crestPaletteLabel = document.getElementById('crest-palette-label');
+      const heroWordmark = document.getElementById('hero-wordmark');
+      const matrixCanvas = document.getElementById('character-matrix');
+
+      const THEMES = {
+        'green-goblin': {
+          meta: '#07160e',
+          band: 'goblin-purple',
+          bandTag: '01.B // GOBLIN PURPLE BAY · CUDA · MXMACA',
+          pill: 'GOBLIN // OSCORP HUD',
+          crestLabel: 'OSCORP // 64x64 LED',
+          crestStatus: 'GOBLIN',
+          crestLed: 'warn',
+          swatches: 'EMERALD · PURPLE · PUMPKIN',
+          wipeColor: '#38f26a',
+          wipeShape: 'diamond',
+          sprite: 'assets/goblin-pixel.png?v=1',
+          gridCols: 64,
+          unlit: 'rgba(56, 242, 106, 0.08)',
+        },
+        'harley-quinn': {
+          meta: '#110914',
+          band: 'harley-cyan',
+          bandTag: '01.B // HARLEQUIN CYAN BAY · CUDA · MXMACA',
+          pill: 'HARLEY // DIAMOND WILD',
+          crestLabel: 'HARLEQUIN // 64x64 LED',
+          crestStatus: 'WILD',
+          crestLed: 'danger',
+          swatches: 'CYAN · CRIMSON · GOLD',
+          wipeColor: '#ff2457',
+          wipeShape: 'diamond',
+          sprite: 'assets/harley-pixel.png?v=1',
+          gridCols: 64,
+          unlit: 'rgba(255, 36, 87, 0.08)',
+        },
+        'doc-ock': {
+          meta: '#eaeff0',
+          band: 'ock-reactor',
+          bandTag: '01.B // TRITIUM REACTOR · CUDA · MXMACA',
+          pill: 'DOC OCK // OCTAVIUS LAB',
+          crestLabel: 'OCTAVIUS // 64x64 LED',
+          crestStatus: 'TRITIUM',
+          crestLed: 'danger',
+          swatches: 'TITANIUM · TRITIUM · CLAW',
+          wipeColor: '#0f765a',
+          wipeShape: 'square',
+          sprite: 'assets/ock-pixel.png?v=1',
+          gridCols: 64,
+          unlit: 'rgba(245, 158, 11, 0.09)',
+        },
+      };
+
+      // ===================================================================
+      // Interactive 64x64 RGB LED Pixel-Matrix Portrait Renderer
+      // Uses DotMatrix.ticker for 0% idle CPU + hover ripple + click burst!
+      // ===================================================================
+      const spriteCache = new Map();
+      let activeThemeId = 'green-goblin';
+      let pixels = [];
+      let gridSize = 64;
+      let revealStart = performance.now();
+      let ripples = [];
+      const mouse = { x: -999, y: -999, active: false };
+      let matrixTask = null;
+
+      function sampleImageToPixels(img, N) {
+        const off = document.createElement('canvas');
+        off.width = N;
+        off.height = N;
+        const octx = off.getContext('2d', { willReadFrequently: true });
+        octx.imageSmoothingEnabled = false;
+        octx.clearRect(0, 0, N, N);
+        octx.drawImage(img, 0, 0, N, N);
+        const data = octx.getImageData(0, 0, N, N).data;
+        const list = [];
+        for (let y = 0; y < N; y++) {
+          for (let x = 0; x < N; x++) {
+            const idx = (y * N + x) * 4;
+            const r = data[idx];
+            const g = data[idx + 1];
+            const b = data[idx + 2];
+            const a = data[idx + 3];
+            // Treat near-pure-black background pixels as unlit matrix LEDs
+            const lum = r + g + b;
+            if (a > 120 && lum > 22) {
+              list.push({
+                gx: x,
+                gy: y,
+                color: `rgb(${r},${g},${b})`,
+                delay: (x / N) * 0.28 + (y / N) * 0.18,
+              });
+            }
+          }
+        }
+        return list;
+      }
+
+      function loadCharacterMatrix(themeId) {
+        activeThemeId = themeId;
+        const cfg = THEMES[themeId] || THEMES['green-goblin'];
+        gridSize = cfg.gridCols || 64;
+        if (spriteCache.has(themeId)) {
+          pixels = spriteCache.get(themeId);
+          revealStart = performance.now();
+          matrixTask?.wake();
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          const sampled = sampleImageToPixels(img, gridSize);
+          spriteCache.set(themeId, sampled);
+          if (activeThemeId === themeId) {
+            pixels = sampled;
+            revealStart = performance.now();
+            matrixTask?.wake();
+          }
+        };
+        img.src = cfg.sprite;
+      }
+
+      if (matrixCanvas) {
+        const ctx = matrixCanvas.getContext('2d');
+        matrixTask = dm.ticker.add((now) => {
+          const rect = matrixCanvas.getBoundingClientRect();
+          const w = Math.max(1, Math.round(rect.width));
+          const h = Math.max(1, Math.round(rect.height));
+          if (w < 8 || h < 8) return false;
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (matrixCanvas.width !== Math.round(w * dpr) || matrixCanvas.height !== Math.round(h * dpr)) {
+            matrixCanvas.width = Math.round(w * dpr);
+            matrixCanvas.height = Math.round(h * dpr);
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+
+          const cfg = THEMES[activeThemeId] || THEMES['green-goblin'];
+          const reduced = dm.prefersReducedMotion();
+          const pad = Math.max(4, Math.round(w * 0.025));
+          const pitch = (w - pad * 2) / gridSize;
+          const ledSize = Math.max(1.2, pitch * 0.8);
+          const offset = (pitch - ledSize) / 2;
+
+          // Subtle physical unlit LED grid backdrop (stride 2 for crisp low-noise hardware look)
+          ctx.fillStyle = cfg.unlit;
+          const bgDot = Math.max(1, pitch * 0.36);
+          const bgOff = (pitch - bgDot) / 2;
+          for (let y = 0; y < gridSize; y += 2) {
+            for (let x = 0; x < gridSize; x += 2) {
+              ctx.fillRect(pad + x * pitch + bgOff, pad + y * pitch + bgOff, bgDot, bgDot);
+            }
+          }
+
+          if (ripples.length > 0) {
+            ripples = ripples.filter((rp) => now - rp.start < 760);
+          }
+
+          const elapsed = (now - revealStart) / 1000;
+          let needsMore = ripples.length > 0;
+
+          for (let i = 0; i < pixels.length; i++) {
+            const p = pixels[i];
+            let appear = 1;
+            if (!reduced) {
+              appear = Math.max(0, Math.min(1, (elapsed - p.delay) / 0.22));
+              if (appear < 1) needsMore = true;
+            }
+            if (appear <= 0.02) continue;
+
+            let cx = pad + p.gx * pitch + offset;
+            let cy = pad + p.gy * pitch + offset;
+            let scale = appear;
+
+            if (!reduced && mouse.active) {
+              const dx = cx - mouse.x;
+              const dy = cy - mouse.y;
+              const d = Math.hypot(dx, dy);
+              if (d < 46 && d > 0.1) {
+                const k = 1 - d / 46;
+                cx += (dx / d) * k * 4.2;
+                cy += (dy / d) * k * 4.2;
+                scale *= 1 + k * 0.25;
+              }
+            }
+
+            if (!reduced && ripples.length > 0) {
+              for (const rp of ripples) {
+                const prog = (now - rp.start) / 760;
+                const ringR = prog * w * 0.85;
+                const dx = cx - rp.x;
+                const dy = cy - rp.y;
+                const d = Math.hypot(dx, dy) || 1;
+                const band = Math.abs(d - ringR);
+                if (band < 24) {
+                  const k = (1 - band / 24) * (1 - prog);
+                  cx += (dx / d) * k * 5.5;
+                  cy += (dy / d) * k * 5.5;
+                  scale *= 1 + k * 0.35;
+                }
+              }
+            }
+
+            const s = ledSize * scale;
+            const dOff = (ledSize - s) / 2;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(cx + dOff, cy + dOff, s, s);
+          }
+
+          return needsMore;
+        });
+
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(() => matrixTask?.wake()).observe(matrixCanvas);
+        }
+
+        matrixCanvas.addEventListener('pointermove', (e) => {
+          const r = matrixCanvas.getBoundingClientRect();
+          mouse.x = e.clientX - r.left;
+          mouse.y = e.clientY - r.top;
+          mouse.active = true;
+          matrixTask?.wake();
+        });
+        matrixCanvas.addEventListener('pointerleave', () => {
+          mouse.active = false;
+          matrixTask?.wake();
+        });
+        matrixCanvas.addEventListener('click', (e) => {
+          const r = matrixCanvas.getBoundingClientRect();
+          ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, start: performance.now() });
+          matrixTask?.wake();
+        });
+
+        // Preload default sprite immediately and warm the other two in background
+        loadCharacterMatrix('green-goblin');
+        setTimeout(() => {
+          for (const key of ['harley-quinn', 'doc-ock']) {
+            if (!spriteCache.has(key)) {
+              const preload = new Image();
+              preload.onload = () => {
+                spriteCache.set(key, sampleImageToPixels(preload, THEMES[key].gridCols));
+              };
+              preload.src = THEMES[key].sprite;
+            }
+          }
+        }, 500);
+      }
+
+      function applyCharacterMeta(themeId) {
+        const cfg = THEMES[themeId] || THEMES['green-goblin'];
+        if (gpuBand) gpuBand.setAttribute('data-dm-theme', cfg.band);
+        if (gpuBandTag) gpuBandTag.textContent = cfg.bandTag;
+        if (themePillText) themePillText.textContent = cfg.pill;
+        if (crestPaletteLabel) crestPaletteLabel.textContent = cfg.swatches;
+        if (crestCard) {
+          crestCard.setAttribute('label', cfg.crestLabel);
+          crestCard.setAttribute('status', cfg.crestStatus);
+          crestCard.setAttribute('led', cfg.crestLed);
+        }
+        if (themeMeta) themeMeta.setAttribute('content', cfg.meta);
+        loadCharacterMatrix(themeId);
+      }
+
+      const themeSwitch = document.getElementById('theme-switch');
+      if (themeSwitch) {
+        themeSwitch.addEventListener('dm-change', (e) => {
+          const next = e.detail.value;
+          const cfg = THEMES[next] || THEMES['green-goblin'];
+          const rect = themeSwitch.getBoundingClientRect();
+          dm.wipe(
+            () => {
+              dm.setTheme(next);
+              applyCharacterMeta(next);
+            },
+            {
+              pattern: 'origin',
+              originX: rect.left + rect.width / 2,
+              originY: rect.top + rect.height / 2,
+              color: cfg.wipeColor,
+              shape: cfg.wipeShape,
+              duration: 540,
+            }
+          );
+        });
+      }
+
+      if (crestCard && heroWordmark) {
+        crestCard.addEventListener('click', () => {
+          const r = heroWordmark.getBoundingClientRect();
+          heroWordmark.burst(r.width * 0.45, r.height * 0.5);
+        });
+      }
+
+      const workFilter = document.getElementById('work-filter');
+      const groups = [...document.querySelectorAll('[data-category]')];
+      if (workFilter) {
+        workFilter.addEventListener('dm-change', (e) => {
+          const selected = e.detail.value;
+          groups.forEach((group) => {
+            const match = selected === 'all' || group.dataset.category === selected;
+            group.hidden = !match;
+          });
+          dm.ticker.wakeAll();
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
